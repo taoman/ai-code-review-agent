@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Code Review Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel input-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Project 01</p>
+            <h1>AI Code Review Agent</h1>
+          </div>
+          <span class="status-pill" id="runtimeStatus">Ready</span>
+        </div>
+
+        <label class="field-label" for="focus">审查重点</label>
+        <select id="focus" class="select">
+          <option value="balanced">综合风险</option>
+          <option value="security">安全问题</option>
+          <option value="tests">测试缺口</option>
+          <option value="frontend">前端质量</option>
+        </select>
+
+        <label class="field-label" for="diffInput">Git diff</label>
+        <textarea id="diffInput" spellcheck="false"></textarea>
+
+        <div class="actions">
+          <button id="sampleButton" class="secondary-button" type="button">填入示例</button>
+          <button id="reviewButton" class="primary-button" type="button">开始审查</button>
+        </div>
+      </section>
+
+      <section class="panel result-panel">
+        <div class="panel-header compact">
+          <div>
+            <p class="eyebrow">Structured Output</p>
+            <h2>审查结果</h2>
+          </div>
+          <span class="risk" id="riskLevel">-</span>
+        </div>
+
+        <div class="progress-log" id="progressLog"></div>
+
+        <div class="summary" id="summary">粘贴 diff 后开始审查。</div>
+
+        <div class="issue-list" id="issueList"></div>
+
+        <div class="next-actions">
+          <h3>下一步</h3>
+          <ul id="nextActions"></ul>
+        </div>
+      </section>
+    </main>
+
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

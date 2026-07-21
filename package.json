@@ -1,0 +1,30 @@
+{
+  "name": "ai-code-review-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently --kill-others --names api,web \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node server.js --dev",
+    "dev:web": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node server.js --production",
+    "test": "node --test",
+    "eval": "node scripts/eval.js",
+    "eval:model": "node scripts/eval.js --model"
+  },
+  "engines": {
+    "node": ">=18.20"
+  },
+  "dependencies": {
+    "lucide-react": "^1.24.0",
+    "openai": "^6.46.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.2.3",
+    "vite": "^6.4.3"
+  }
+}
